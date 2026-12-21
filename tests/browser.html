@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Night shift smoke test</title>
+<pre id="result">RUNNING</pre><iframe title="Game under test" src="../index.html" width="360" height="740"></iframe>
+<script>
+document.querySelector('iframe').onload = ({target}) => {
+  const page = target.contentWindow;
+  const get = id => page.document.getElementById(id);
+  const click = id => get(id).click();
+  function check(condition, message) { if (!condition) throw Error(message); }
+  let simulated = page.performance.now();
+  const dawn = () => page.tick(simulated += 91000);
+  try {
+    check(page.document.documentElement.scrollWidth <= page.innerWidth, 'Mobile overflow');
+    click('help'); dawn();
+    check(get('rules').open && get('shift').textContent === 'Ночная смена', 'Pause');
+    get('rules').close();
+    dawn();
+    check(get('headline').textContent === 'Хранитель тишины.', 'Quiet ending');
+    click('action');
+    check(get('count').textContent === '01', 'New shift journal');
+    click('action'); click('pass');
+    check(get('count').textContent === '01', 'Discard observation');
+    for (let i=0; i<3; i++) {
+      click('action'); click('action'); click('next');
+    }
+    check(get('place').textContent === 'Северный берег', 'Camera wrap');
+    check(get('count').textContent === '04', 'Record observations');
+    dawn();
+    check(get('headline').textContent === 'Летописец всего берега.', 'Three-camera ending');
+    click('action'); click('prev');
+    check(get('place').textContent === 'Старый маяк', 'Reverse camera wrap');
+    document.querySelector('#result').textContent = 'PASS';
+  } catch (error) {
+    document.querySelector('#result').textContent = 'FAIL: ' + error.message;
+  }
+};
+</script></html>

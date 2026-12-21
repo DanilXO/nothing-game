@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="Тихая игра о ночном дежурстве. Переключайте камеры, прислушивайтесь к берегу и решайте, что попадёт в журнал.">
+  <title>Симултор игры, где ничего не происходит — Пост тишины</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23203638'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f8bd83'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scene.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true">⌁</span> Пост тишины</div>
+    <nav aria-label="Настройки"><button id="sound" aria-pressed="false">Звук выкл.</button><button id="help" aria-label="Правила игры" title="Правила игры">?</button></nav>
+  </header>
+  <main>
+    <div class="intro"><div class="kicker"><i></i> Симулятор ночного дежурства</div>
+      <h1>Ничего не происходит<span>.</span></h1>
+      <p>Три камеры, полторы минуты до рассвета и целый берег под вашу ответственность.</p>
+    </div>
+    <section class="monitor" aria-label="Камеры наблюдения">
+      <div class="view">
+        <canvas id="scene" width="520" height="164" role="img" aria-label="Пиксельный пейзаж ночного берега"></canvas>
+        <div class="hud"><span class="onair"><i></i> <span id="feed">В эфире</span></span><span id="clock" aria-label="Станционное время">23:00</span></div>
+        <div class="caption"><div class="camera-id" id="camid">Камера 01 / 03</div><h2 id="place">Северный берег</h2></div>
+        <div class="camnav"><button id="prev" aria-label="Предыдущая камера">‹</button><button id="next" aria-label="Следующая камера">›</button></div>
+      </div>
+      <div class="strip"><span><i></i> <span id="shift">Ночная смена</span></span><span id="timer">До рассвета · 01:30</span></div>
+      <div class="track"><div id="progress"></div></div>
+    </section>
+    <div class="desk">
+      <section class="duty"><div class="section-label"><b aria-hidden="true">◎</b> Дежурная часть</div>
+        <h2 id="headline">На посту спокойно.</h2><p id="message" aria-live="polite">Можно осмотреть берег. Можно просто побыть здесь.</p>
+        <div class="actions"><button id="action" class="primary">Осмотреть берег</button><button id="pass" hidden>Пропустить</button></div>
+      </section>
+      <section class="journal"><div class="journal-head"><div class="section-label"><b aria-hidden="true">▤</b> Журнал смены</div><span id="count">01</span></div>
+        <ol id="entries" aria-label="Записи журнала"></ol>
+      </section>
+    </div>
+  </main>
+  <dialog id="rules"><form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+    <div class="section-label">Инструкция дежурному</div><h2>До рассвета.</h2><p>Смена длится 90 секунд. Переключайте камеры, осматривайте пейзаж и решайте, какие мелочи записать. Можно провести всю смену в тишине.</p><p>На рассвете станция выдаст заключение по вашему журналу. Пока открыта инструкция или вы в другой вкладке, смена ждёт.</p><form method="dialog"><button class="primary">Вернуться на пост</button></form>
+  </dialog>
+</body></html>
